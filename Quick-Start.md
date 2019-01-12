@@ -4,7 +4,7 @@ This is a quick start guide meant for tutors!
 
 I'm going to presume that you are running this on cse (it will work identically on mac/other posix and on windows It'll work relatively the same with just a few minor changes such as having to manually install it - for now)
 
-- wget https://raw.githubusercontent.com/BraedonWooding/LLV/master/install.sh && sh install.sh
+- 1wget https://raw.githubusercontent.com/BraedonWooding/LLV/master/install.sh && sh install.sh1
   - Just runs the install.sh script that you can see in the github main directory, installs to `/usr/local/include` and `/usr/local/lib`.
 - Note: make sure to compile all code on c11 (gnu not required it is ISO C11 compatible)
 
