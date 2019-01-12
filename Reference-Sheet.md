@@ -294,6 +294,13 @@ QueueNode queue_dequeue(Queue queue);
      - `%ic` `char`
      - `%if` `double`
      - Note: call like `fmt_update("%s %l %il %is", "Hey", list, &long_int, &buf)`
+- `attach_ptr(void *node, char *ptr)` i.e. `attach_ptr(&node, "my node")` to attach a visual representation of the pointer
+  - The attached string works best when it is short (i.e. 3 characters)
+  - Make sure to pass by ref
+  - Call `deattach_ptr(void *node, char *ptr)` to free up the data associated with the visual node
+  - `SET_PTR(node, value)` and `UNSET_PTR(node)` can be used for a one time set
+- `print_out_single_box(void *n, fn_print_node printer, fn_sizeof_node sizeof_n, int height)` to print out a single node.
+- `print_out_single_box_using_defaults(void *n, Collection c)` does above but uses the defaults from the collection (and uses LLV_PRINT_HEIGHT for height)
 
 ## Variables
 
