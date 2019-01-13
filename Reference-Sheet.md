@@ -8,7 +8,7 @@ This is made for you to refer to.
   - [Arrays](#arrays)
   - [Linked Lists](#linked-lists)
   - [Doubly Linked Lists](#doubly-linked-lists)
-  - [Lists (Growable Arrays)](#lists) WIP
+  - [Lists (Growable Arrays)](#lists)
   - [Stacks](#stacks)
   - [Queues](#queues)
 - [IO](#io)
