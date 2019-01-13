@@ -242,6 +242,9 @@ void stack_free(Stack stack);
 /* Returns how many items are currently on the stack */
 size_t stack_length(Stack stack);
 
+/* Returns true if there are no items on the stack */
+bool stack_is_empty(Stack stack);
+
 /* 
    Create a new node in the stack 
    Could use NEW_NODE(stack, data);
@@ -268,6 +271,9 @@ void queue_free(Queue queue);
 
 /* Returns how many items are currently in queue */
 size_t queue_length(Queue queue);
+
+/* Returns true if there are no items in queue */
+bool queue_is_empty(Queue queue);
 
 /*
    Create a new node
