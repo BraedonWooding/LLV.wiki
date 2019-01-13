@@ -239,6 +239,9 @@ Stack stack_new(char *name);
 /* Free the stack */
 void stack_free(Stack stack);
 
+/* Returns how many items are currently on the stack */
+size_t stack_length(Stack stack);
+
 /* 
    Create a new node in the stack 
    Could use NEW_NODE(stack, data);
@@ -262,6 +265,9 @@ Queue queue_new(char *name);
 
 /* Frees the queue and all the memory its allocated */
 void queue_free(Queue queue);
+
+/* Returns how many items are currently in queue */
+size_t queue_length(Queue queue);
 
 /*
    Create a new node
