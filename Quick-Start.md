@@ -2,15 +2,28 @@ This is a quick start guide meant for tutors!
 
 ## Install
 
-I'm going to presume that you are running this on cse (it will work identically on mac/other posix and on windows It'll work relatively the same with just a few minor changes such as having to manually install it - for now)
+### CSE
 
-- `wget https://raw.githubusercontent.com/BraedonWooding/LLV/master/install.sh && sh install.sh`
-  - Just runs the install.sh script that you can see in the github main directory, installs to `/usr/local/include` and `/usr/local/lib`.
-- Note: make sure to compile all code on c11 (gnu not required it is ISO C11 compatible)
+Run the following or just go to Releases and download `llv.h` from the latest release
 
-Easy as that!
+```bash
+curl -s https://api.github.com/repos/BraedonWooding/LLV/releases/latest \
+    | grep "browser_download_url.*llv.h" \
+    | cut -d '"' -f 4 \
+    | wget -qi -
+```
+
+### Mac/Linux
+
+You can follow above if you want the single source file or you can install it like a library (it is static for ease).  To install it like a library just write `wget https://raw.githubusercontent.com/BraedonWooding/LLV/master/install.sh && sh install.sh && rm install.sh`
+
+### Windows
+
+TODO
 
 ## How to use
+
+> NOTE: if you are using it as a static library you have to compile it with `-lLLV` (like `-lm`)
 
 Have a look at the examples for some specific examples (the code is under the `.incl` you could also look at the tests) but I'll give a few good examples here too;
 
@@ -18,8 +31,12 @@ Have a look at the examples for some specific examples (the code is under the `.
 `eg1.c`
 
 ```c
-#include <LLV/collections/ll.h>
-#include <LLV/llv.h>
+// If you are on cse or did the single header route just write
+#include "llv.h"
+
+// else you have to list everything you are going to use like;
+// #include <LLV/collections/ll.h>
+// #include <LLV/llv.h>
 
 int main(void) {
     LL list = ll_new("Example List");
@@ -67,7 +84,7 @@ int main(void) {
 }
 ```
 
-Run like `gcc -o eg1.out eg1.c -lLLV` (note: the `-l` like in `-lm`)
+Run like `gcc -o eg1.out eg1.c`
 
 Things to try (mainly so you can understand how things work);
 
@@ -81,8 +98,12 @@ This time we will build the list till the user enters 0 then we will remove all 
 `eg2.c`
 
 ```c
-#include <LLV/collections/ll.h>
-#include <LLV/llv.h>
+// If library
+// #include <LLV/collections/ll.h>
+// #include <LLV/llv.h>
+// Else
+#include "llv.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -119,7 +140,7 @@ int main(void) {
 }
 ```
 
-Run like `gcc -o eg2.out eg2.c -lLLV` (note: the `-l` like in `-lm`)
+Run like `gcc -o eg2.out eg2.c`
 
 Things to try;
 - Notice how sleep time doesn't effect the insertion only when it is doing the removal this is because input overrides any sleep settings
@@ -132,8 +153,12 @@ Get user input for an ll of floats till the user enters `0`, then get an upper a
 `eg3.c`
 
 ```c
-#include <LLV/collections/ll.h>
-#include <LLV/llv.h>
+// If library
+// #include <LLV/collections/ll.h>
+// #include <LLV/llv.h>
+// Else
+#include "llv.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -174,7 +199,7 @@ int main(void) {
 }
 ```
 
-Run like `gcc -o eg2.out eg2.c -lLLV` (note: the `-l` like in `-lm`)
+Run like `gcc -o eg2.out eg2.c`
 
 Things to try;
 - Remove the list in the code that grabs lower/upper bounds to show that you don't need it!
