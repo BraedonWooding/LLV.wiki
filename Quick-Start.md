@@ -19,7 +19,7 @@ You can follow above if you want the single source file or you can install it li
 
 ### Windows
 
-TODO
+TODO: Currently you can just go to releases and download the `llv.h` file :).
 
 ## How to use
 
